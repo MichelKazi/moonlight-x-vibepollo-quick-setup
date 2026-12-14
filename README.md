@@ -216,6 +216,12 @@ Your router admin page is usually `http://192.168.0.1` or `http://192.168.1.1`. 
 - **Sleeping PC will not wake**: re-run `tune-host.ps1`, and enable Wake-on-LAN in the BIOS for wired PCs.
 - **Away from home feels slow**: check `tailscale ping`. If it says "via DERP", do the port forwarding step.
 
+### Check what changes when the stream stutters
+
+In the Moonlight desktop client, press `Ctrl+Alt+Shift+S` during the stream to see the performance overlay. Replay the same scene twice at the same resolution and frame rate: once at your usual bitrate, then one step lower. When the picture hitches, check **Frames dropped by network connection** and **Frames dropped due to network jitter** if your client shows it. Even when every packet makes it through, late frames can still cause hiccups. If the drops improve at the lower bitrate, keep that as a baseline. To check the client's Wi-Fi separately, try Ethernet at the original bitrate with everything else unchanged. If both percentages stay near zero during the hitch, check host frame pacing and client decoding before buying network gear. See [Moonlight's explanation of the overlay](https://github.com/moonlight-stream/moonlight-docs/wiki/Frequently-Asked-Questions#how-can-i-see-on-screen-statistics-about-my-streaming-performance).
+
+If you want to test the connection outside Moonlight, this [packet-loss walkthrough](https://www.ministryofgaming.com/blog/packet-loss-gaming-test) explains how to compare the local gateway and an external destination, and why a missed ping at a single intermediate hop can be misleading.
+
 ## Credits
 
 - [Sunshine](https://github.com/LizardByte/Sunshine) and [Apollo](https://github.com/ClassicOldSong/Apollo), the host server projects.
